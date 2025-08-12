@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Search Alumni</h2>
+<form method="POST" class="card p-4 shadow mb-4">
+    <input class="form-control mb-2" type="text" name="year" placeholder="Graduation Year">
+    <input class="form-control mb-2" type="text" name="department" placeholder="Department">
+    <input class="form-control mb-3" type="text" name="location" placeholder="Location">
+    <button class="btn btn-success">Search</button>
+</form>
+
+{% if results %}
+<h4>Results:</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Year</th>
+            <th>Department</th>
+            <th>Location</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in results %}
+        <tr>
+            <td>{{ r.name }}</td>
+            <td>{{ r.year }}</td>
+            <td>{{ r.department }}</td>
+            <td>{{ r.location }}</td>
+            <td>{{ r.email }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}
